@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Wife Sumi ❤️ Ultra Pro Max</title>
+
+<style>
+body{
+margin:0;
+font-family:"Segoe UI",sans-serif;
+color:white;
+overflow:hidden;
+}
+
+/* BACKGROUND SLIDER */
+.bg{
+position:absolute;
+inset:0;
+z-index:-2;
+background-size:cover;
+background-position:center;
+transition:1s ease;
+filter:brightness(0.4);
+}
+
+/* overlay stars */
+body::before{
+content:"";
+position:absolute;
+inset:0;
+background:url('https://i.ibb.co/0Vxg5Yp/stars.png');
+opacity:0.12;
+animation: move 120s linear infinite;
+z-index:-1;
+}
+
+@keyframes move{
+from{transform:translateY(0);}
+to{transform:translateY(-1000px);}
+}
+
+/* container */
+.container{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+position:relative;
+}
+
+/* glass card */
+.card{
+max-width:850px;
+padding:45px;
+background:rgba(255,255,255,0.06);
+backdrop-filter: blur(22px);
+border-radius:25px;
+box-shadow:0 0 90px rgba(255,0,100,0.25);
+animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn{
+from{opacity:0; transform:scale(0.9);}
+to{opacity:1; transform:scale(1);}
+}
+
+/* text */
+.text{
+font-size:26px;
+line-height:1.7;
+text-shadow:0 0 15px #ff4d6d;
+min-height:120px;
+transition:0.4s;
+}
+
+/* input */
+input{
+padding:12px;
+border:none;
+border-radius:10px;
+text-align:center;
+width:200px;
+margin-top:10px;
+}
+
+/* buttons */
+button{
+margin-top:15px;
+padding:12px 24px;
+border:none;
+border-radius:12px;
+background:#ff4d6d;
+color:white;
+cursor:pointer;
+transition:0.3s;
+}
+button:hover{transform:scale(1.08);}
+
+/* LIVE */
+.live{
+margin-top:18px;
+font-size:16px;
+opacity:0.95;
+line-height:1.6;
+}
+
+/* HEARTS */
+.heart{
+position:absolute;
+color:#ff4d6d;
+animation: float 6s linear forwards;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh) scale(0.4); opacity:0;}
+50%{opacity:1;}
+100%{transform:translateY(-10vh) scale(1.3); opacity:0;}
+}
+
+/* MUSIC */
+.music{
+position:absolute;
+top:15px;
+right:15px;
+z-index:10;
+}
+
+/* FINAL */
+.final{
+font-size:32px;
+line-height:1.8;
+color:#ffd6ff;
+text-shadow:0 0 30px #ff4d6d;
+animation: fadeIn 2s ease;
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg" id="bg"></div>
+
+<audio id="music" loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a0b5b2.mp3">
+</audio>
+
+<div class="music">
+<button onclick="toggleMusic()">🎵 Music</button>
+</div>
+
+<!-- LOGIN -->
+<div class="container" id="loginBox">
+  <div class="card">
+    <h2>🔒 Enter Password</h2>
+    <input type="password" id="pass" placeholder="Enter password">
+    <br>
+    <button onclick="login()">Unlock ❤️</button>
+    <p id="msg"></p>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="container" id="mainBox" style="display:none;">
+  <div class="card">
+
+    <div id="text" class="text"></div>
+
+    <div class="live">
+💑 Together: <span id="relLive"></span><br>
+💍 Married: <span id="marLive"></span>
+    </div>
+
+    <button onclick="next()">Next ❤️</button>
+
+  </div>
+</div>
+
+<script>
+
+const PASSWORD="sumi2021";
+
+/* STORY 20 STEPS */
+const story=[
+"💖 For my wife Sumi...",
+"তুমি আমার জীবনের সবচেয়ে precious মানুষ ❤️",
+"তুমি আমার শান্তি 🌙",
+"তুমি আমার home 🤍",
+"তুমি আমার happiness 🫶",
+"তুমি আমার strength 💍",
+"তুমি ছাড়া আমি কিছু না 🥹",
+"তুমি আমার smile 😊",
+"তুমি আমার heart ❤️",
+"আমাদের love endless 🌹",
+"আমি তোমার সাথে future দেখি 🏡✨",
+"তুমি আমার safest place 💖",
+"আমি সবসময় তোমাকে choose করি 🤍",
+"তুমি আমার emotional world 🌙",
+"আমাদের bond unbreakable 💫",
+"আমি তোমাকে deeply love করি ❤️",
+"তুমি আমার everything 💍",
+"আমি grateful for you 🌹",
+"তুমি আমার forever feeling ❤️",
+"💍 Only you, always you ❤️"
+];
+
+let i=0;
+let text=document.getElementById("text");
+
+/* DATES */
+const relStart=new Date("2021-06-19T00:00:00");
+const marStart=new Date("2025-11-17T00:00:00");
+
+/* FORMAT SHORT */
+function format(ms){
+let sec=Math.floor(ms/1000);
+
+let y=Math.floor(sec/(365*24*60*60));
+sec%=365*24*60*60;
+
+let d=Math.floor(sec/(24*60*60));
+sec%=24*60*60;
+
+let h=Math.floor(sec/3600);
+sec%=3600;
+
+let m=Math.floor(sec/60);
+let s=sec%60;
+
+return `${y}y ${d}d ${h}h ${m}m ${s}s`;
+}
+
+/* LIVE */
+function update(){
+let now=new Date();
+document.getElementById("relLive").innerText=format(now-relStart);
+document.getElementById("marLive").innerText=format(now-marStart);
+}
+setInterval(update,1000);
+
+/* LOGIN */
+function login(){
+let p=document.getElementById("pass").value;
+if(p===PASSWORD){
+document.getElementById("loginBox").style.display="none";
+document.getElementById("mainBox").style.display="flex";
+startStory();
+update();
+startBG();
+}
+else{
+document.getElementById("msg").innerText="❌ Wrong password";
+}
+}
+
+/* STORY TYPE EFFECT */
+function typeText(txt,cb){
+text.innerHTML="";
+let i=0;
+let t=setInterval(()=>{
+text.innerHTML+=txt[i];
+i++;
+if(i>=txt.length){
+clearInterval(t);
+if(cb) cb();
+}
+},30);
+}
+
+function startStory(){
+typeText(story[0]);
+}
+
+function next(){
+i++;
+if(i<story.length){
+typeText(story[i]);
+}
+else{
+document.querySelector(".card").innerHTML=`
+<div class="final">
+💖 ULTRA PRO MAX LOVE 💖<br><br>
+👩‍❤️‍👨 Husband & Wife Forever<br>
+🌙 One soul, one home<br>
+❤️ Only us, always us
+</div>`;
+}
+}
+
+/* HEARTS */
+setInterval(()=>{
+let h=document.createElement("div");
+h.classList.add("heart");
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"vw";
+h.style.fontSize=(12+Math.random()*28)+"px";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),6000);
+},120);
+
+/* MUSIC */
+function toggleMusic(){
+let m=document.getElementById("music");
+m.paused?m.play():m.pause();
+}
+
+/* BACKGROUND SLIDER */
+const images=[
+"https://images.unsplash.com/photo-1518199266791-5375a83190b7",
+"https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e",
+"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee",
+"https://images.unsplash.com/photo-1517841905240-472988babdf9"
+];
+
+let bg=document.getElementById("bg");
+let bi=0;
+
+function startBG(){
+bg.style.backgroundImage=`url(${images[0]})`;
+setInterval(()=>{
+bi=(bi+1)%images.length;
+bg.style.backgroundImage=`url(${images[bi]})`;
+},5000);
+}
+
+</script>
+
+</body>
+</html>
